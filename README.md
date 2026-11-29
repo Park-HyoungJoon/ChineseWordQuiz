@@ -50,7 +50,7 @@ ChineseWordQuiz/
 
 
 
-
+```
 ✨ 주요 기능
 1. 하이브리드 단어 매핑 & 대량 등록
 단어 입력 시 백엔드 리소스(backend/src/main/resources/dict.json)를 1순위로 조회하여 병음과 뜻을 빠르게 매핑합니다.
