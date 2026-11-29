@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # 1. MySQL 컨테이너
+  mysql:
+    image: mysql:8.0
+    container_name: quiz-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: chinese_quiz_db
+      MYSQL_ROOT_PASSWORD: 1234 # 원하는 비밀번호로 변경
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "13306:3306" # 로컬 DB 툴 접속이 필요 없으면 ports 라인 제거 가능
+    networks:
+      - quiz-net
+
+  # 2. Spring Boot 백엔드
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: quiz-backend
+    restart: always
+    depends_on:
+      - mysql
+    environment:
+      # 컨테이너 간 통신은 'localhost' 대신 서비스 이름인 'mysql' 사용
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/chinese_quiz_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 1234
+      SERVER_PORT: 5577
+    ports:
+      - "5577:5577"
+    networks:
+      - quiz-net
+
+  # 3. React 프론트엔드 (Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: quiz-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80" # 외부에서 브라우저로 접속할 포트 (기본 웹 포트 80)
+    networks:
+      - quiz-net
+
+volumes:
+  mysql_data:
+
+networks:
+  quiz-net:
+    driver: bridge
