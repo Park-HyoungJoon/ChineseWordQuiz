@@ -71,6 +71,7 @@ Docker MySQL DB(WrongAnswer)에 오답 이력을 저장하여 브라우저나 �
 DataInitializer 시드 보호: 서버 재기동 시 DB에 이미 단어가 존재하면 초기화를 건너뛰어 사용자가 웹에서 수정·삭제한 단어 데이터가 원본으로 덮어씌워지지 않습니다. -> 개인이 수정한 단어가 dict.json으로 인해 다시 덮어씌워지는 것을 방지
 
 **해당 기능은 일반 사용자에겐 필요없는 기능입니다.**
+
 dict.json 내보내기 (/api/vocab/export-dict): 웹 UI에서 추가·수정·삭제한 최신 DB 단어 목록을 dict.json 파일로 내려받아 프로젝트 리소스(backend/src/main/resources/dict.json)에 반영할 수 있습니다.
 
 
@@ -78,18 +79,18 @@ dict.json 내보내기 (/api/vocab/export-dict): 웹 UI에서 추가·수정·�
 
 1. 컨테이너 빌드 및 실행
 프로젝트 루트 경로에서 아래 명령어를 실행합니다.
-
+```
 docker compose up -d --build
-
+```
 2. 서비스 접속
 웹 주소에 localhost 입력
 
 3. 컨테이너 중지 및 재시작 주의사항
 평소 컨테이너를 끄고 켤 때는 저장된 단어 및 오답노트 DB 볼륨(mysql_data)을 유지하기 위해 아래 명령어를 사용합니다.
-
+```
 docker compose stop      # 중지
 docker compose start     # 재시작
-
+```
 
 
 📌 향후 개선 계획 (Roadmap)
