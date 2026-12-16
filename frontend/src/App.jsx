@@ -94,8 +94,9 @@ function App() {
 
       if (!res.ok) {
         const errText = await res.text();
-        throw new Error(errText);
+        throw new Error(errText || `서버 응답 오류 (${res.status})`);
       }
+
 
       const data = await res.json();
 
@@ -653,7 +654,7 @@ function App() {
 
       {/* ==================== [탭 2] 단어 관리 (대량 복붙 / 수정 / 삭제) ==================== */}
       {activeTab === 'MANAGE' && (
-        <div style={{ ...styles.container, maxWidth: '850px', textAlign: 'left' }}>
+        <div style={{ ...styles.container, maxWidth: '850px', textAlign: 'left' , margin: '0 auto' }}>
           <h2 style={{ marginBottom: '8px', color: '#1f2937' }}>중국어 단어 자동 매핑 등록</h2>
           <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '16px' }}>
             중국어 간체만 줄바꿈(Enter)으로 구분해서 붙여넣으세요. 사전 데이터와 pinyin-pro가 병음과 한국어 뜻을 자동으로 매핑합니다.
@@ -757,9 +758,9 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {vocabList.map((vocab) => (
+                {vocabList.map((vocab,idx) => (
                   <tr key={vocab.id}>
-                    <td style={styles.td}>{vocab.id}</td>
+                    <td style={styles.td}>{idx+1}</td>
                     {editingId === vocab.id ? (
                       <>
                         <td style={styles.td}>
